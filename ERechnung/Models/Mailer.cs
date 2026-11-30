@@ -21,13 +21,23 @@ namespace ERechnung.Models
                 this.client.Credentials = credentials;
             }
         }
-        public void SendEmail(string from, string to, string subject, string body, string eRechnungPDF)
+        public void SendEmail(string from, string to, string subject, string body, string eRechnungPDF, string cc="", string bcc="")
         {
             MailAddress fromAddress = new MailAddress(from);
             MailAddress toAddress = new MailAddress(to);
             MailMessage message = new MailMessage(fromAddress, toAddress);
             message.Body = body;
             message.Subject = subject;
+            if (!string.IsNullOrEmpty(cc))
+            {
+                MailAddress ccAddress = new MailAddress(cc);
+                message.CC.Add(ccAddress);
+            }
+            if (!string.IsNullOrEmpty(bcc))
+            {
+                MailAddress bccAddress = new MailAddress(bcc);
+                message.Bcc.Add(bccAddress);
+            }
             if (IsAttachmentLocked(new FileInfo(eRechnungPDF)))
             {
                 Thread.Sleep(2000); // Wait for 2 seconds before retrying

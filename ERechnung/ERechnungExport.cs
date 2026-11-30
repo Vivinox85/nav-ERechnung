@@ -273,9 +273,9 @@ namespace ERechnung
             this.mailer.Setup(server, port, ssl, user, password);
         }
 
-        public void SendERechnungMail(string from, string to, string subject, string body, string eRechnungPDF)
+        public void SendERechnungMail(string from, string to, string subject, string body, string eRechnungPDF, string cc="", string bcc="")
         {
-            this.mailer.SendEmail(from, to, subject, body, eRechnungPDF);
+            this.mailer.SendEmail(from, to, subject, body, eRechnungPDF, cc, bcc);
         }
 
         private static Assembly CurrentDomain_AssemblyResolve(object sender, ResolveEventArgs args)
