@@ -21,13 +21,14 @@ namespace ERechnung.Models
                 this.client.Credentials = credentials;
             }
         }
-        public void SendEmail(string from, string to, string subject, string body, string eRechnungPDF, string cc="", string bcc="")
+        public bool SendEmail(string from, string to, string subject, string body, string eRechnungPDF, string cc="", string bcc="")
         {
             MailAddress fromAddress = new MailAddress(from);
             MailAddress toAddress = new MailAddress(to);
             MailMessage message = new MailMessage(fromAddress, toAddress);
             message.Body = body;
             message.Subject = subject;
+            bool mailSent = false;
             if (!string.IsNullOrEmpty(cc))
             {
                 MailAddress ccAddress = new MailAddress(cc);
@@ -47,7 +48,18 @@ namespace ERechnung.Models
                 throw new IOException($"The file {eRechnungPDF} is still locked and cannot be attached to the email.");
             }
             message.Attachments.Add(new Attachment(eRechnungPDF, System.Net.Mime.MediaTypeNames.Application.Pdf));
-            client.Send(message);
+            try
+            {
+                client.Send(message);
+                mailSent = true;
+
+            }
+            catch (Exception ex)
+            {
+                mailSent = false;
+            }
+
+            return mailSent;
         }
 
         private bool IsAttachmentLocked(FileInfo file)

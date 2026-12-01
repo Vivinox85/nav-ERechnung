@@ -69,6 +69,6 @@ namespace ERechnung
         void SetupMailer(string server, int port, bool ssl, string user = "", string password = "");
 
         [DispId(21)]
-        void SendERechnungMail(string from, string to, string subject, string body, string eRechnungPDF, string cc = "", string bcc = "");
+        bool SendERechnungMail(string from, string to, string subject, string body, string eRechnungPDF, string cc = "", string bcc = "");
     }
 }
