@@ -111,7 +111,7 @@ namespace ERechnung.Models
             try
             {
                 FileStream stream = new FileStream(filePath, FileMode.Create, FileAccess.Write);
-                desc.Save(stream: stream, version: ZUGFeRDVersion.Version23, profile: Profile.XRechnung, format: ZUGFeRDFormats.UBL);
+                desc.Save(stream: stream, version: ZUGFeRDVersion.Version23, profile: Profile.Comfort, format: ZUGFeRDFormats.CII);
                 stream.Flush();
                 stream.Close();
             }
@@ -236,7 +236,10 @@ namespace ERechnung.Models
             if(this.Type != InvoiceType.CreditNote)
             {
                 desc.AddTradePaymentTerms(description: this.PaymentTerms, dueDate: this.PaymentDueDate);
-            }            
+            } else
+            {
+                desc.AddTradePaymentTerms("The credit will be applied.");
+            }
 
             // Skonto Optionen
             foreach (PaymentTerms pt in this.SkontoOptions)
@@ -407,7 +410,7 @@ namespace ERechnung.Models
             }
 
             // X-Rechnung:
-            desc.BusinessProcess = "urn:fdc:peppol.eu:2017:poacc:billing:01:1.0";
+            //desc.BusinessProcess = "urn:fdc:peppol.eu:2017:poacc:billing:01:1.0";
 
         }
     }
