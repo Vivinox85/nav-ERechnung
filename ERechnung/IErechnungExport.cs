@@ -70,5 +70,15 @@ namespace ERechnung
 
         [DispId(21)]
         bool SendERechnungMail(string from, string to, string subject, string body, string eRechnungPDF, string cc = "", string bcc = "");
+
+        [DispId(22)]
+        void PrepareStatusMail(string from, string to, string subject, string bodyStart = "", string cc = "", string bcc = "");
+
+        [DispId(23)]
+        void AddStatusMailBodyLine(string line);
+
+        [DispId(24)]
+        bool SendStatusMail();
+
     }
 }

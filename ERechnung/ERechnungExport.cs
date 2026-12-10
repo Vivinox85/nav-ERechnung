@@ -278,6 +278,21 @@ namespace ERechnung
             return this.mailer.SendEmail(from, to, subject, body, eRechnungPDF, cc, bcc);
         }
 
+        public void PrepareStatusMail(string from, string to, string subject, string bodyStart = "", string cc = "", string bcc = "")
+        {
+            this.mailer.PrepareStatusMail(from, to, subject, bodyStart, cc, bcc);
+        }
+
+        public void AddStatusMailBodyLine(string line)
+        {
+            this.mailer.AddStatusMailBodyLine(line);
+        }
+
+        public bool SendStatusMail()
+        {
+            return this.mailer.SendStatusMail();
+        }
+
         private static Assembly CurrentDomain_AssemblyResolve(object sender, ResolveEventArgs args)
         {
             AssemblyName assemblyName = new AssemblyName(args.Name);

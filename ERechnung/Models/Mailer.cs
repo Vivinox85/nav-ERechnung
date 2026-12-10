@@ -13,6 +13,7 @@ namespace ERechnung.Models
     internal class Mailer
     {
         SmtpClient client;
+        MailMessage statusMail;
         public void Setup(string server, int port, bool ssl, string user, string password)
         {
             this.client = new SmtpClient(server, port);
@@ -54,7 +55,7 @@ namespace ERechnung.Models
                 mailSent = true;
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 mailSent = false;
             }
@@ -76,6 +77,54 @@ namespace ERechnung.Models
             catch (IOException)
             {
                 return true;
+            }
+        }
+
+        public void PrepareStatusMail(string from, string to, string subject, string bodyStart = "", string cc = "", string bcc = "")
+        {
+            MailAddress fromAddress = new MailAddress(from);
+            MailAddress toAddress = new MailAddress(to);
+            this.statusMail = new MailMessage(fromAddress, toAddress);
+            this.statusMail.Body = bodyStart;
+            this.statusMail.Subject = subject;
+            if (!string.IsNullOrEmpty(cc))
+            {
+                MailAddress ccAddress = new MailAddress(cc);
+                this.statusMail.CC.Add(ccAddress);
+            }
+            if (!string.IsNullOrEmpty(bcc))
+            {
+                MailAddress bccAddress = new MailAddress(bcc);
+                this.statusMail.Bcc.Add(bccAddress);
+            }
+        }
+
+        public void AddStatusMailBodyLine(string line)
+        {
+            if (this.statusMail != null)
+            {
+                this.statusMail.Body += Environment.NewLine + line;
+            }
+            else
+            {
+                throw new InvalidOperationException("Status mail has not been prepared. Call PrepareStatusMail first.");
+            }
+        }
+
+        public bool SendStatusMail()
+        {
+            if (this.statusMail == null)
+            {
+                throw new InvalidOperationException("Status mail has not been prepared. Call PrepareStatusMail first.");
+            }
+            try
+            {
+                client.Send(this.statusMail);
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
             }
         }
     }
